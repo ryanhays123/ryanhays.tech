@@ -10,6 +10,8 @@ ini_set('display_errors', '0');
 ini_set('log_errors', '1');
 error_reporting(E_ALL);
 
+umask(0077);
+
 /* PRIVATE STORAGE LOCATION */
 
 $private = '/home1/dchays/ryan-private';
@@ -27,6 +29,7 @@ header('X-Content-Type-Options: nosniff');
 /* RESPONSE FUNCTIONS */
 
 function reply($body, $status = 200) {
+
     http_response_code($status);
 
     echo json_encode(
@@ -38,6 +41,7 @@ function reply($body, $status = 200) {
 }
 
 function fail($message, $status = 400) {
+
     reply(['error' => $message], $status);
 }
 
@@ -67,7 +71,9 @@ register_shutdown_function(function () {
         error_log($error['message']);
 
         if (!headers_sent()) {
+
             http_response_code(500);
+
             header('Content-Type: application/json');
         }
 
@@ -103,7 +109,15 @@ if (!is_readable($private . '/config.php')) {
 
 /* LOAD PRIVATE ADMIN CREDENTIALS */
 
+ob_start();
+
 $config = require $private . '/config.php';
+
+$configOutput = ob_get_clean();
+
+if ($configOutput !== '') {
+    error_log('Unexpected output from config.php.');
+}
 
 if (!is_array($config)) {
     fail('Invalid config.php configuration.', 503);
@@ -122,7 +136,8 @@ if (
 if (
     strlen($config['password']) < 16 ||
     $config['password'] === 'CHANGE_TO_A_NEW_LONG_PASSWORD' ||
-    $config['password'] === 'YOUR_NEW_ADMIN_PASSWORD'
+    $config['password'] === 'YOUR_NEW_ADMIN_PASSWORD' ||
+    $config['password'] === 'REPLACE_WITH_YOUR_NEW_PASSWORD'
 ) {
     fail('Configure a new administrator password.', 503);
 }
@@ -166,6 +181,7 @@ function currentPortfolio($path) {
             $html,
             $matches
         )) {
+
             fail(
                 'The site-data JSON section is missing from index.html.',
                 500
@@ -178,6 +194,7 @@ function currentPortfolio($path) {
     $data = json_decode($raw, true);
 
     if (!is_array($data)) {
+
         fail(
             'Invalid portfolio JSON: ' . json_last_error_msg(),
             500
@@ -190,7 +207,9 @@ function currentPortfolio($path) {
     ];
 }
 
-/* PUBLIC WEBSITE DATA */
+/* ==========================================
+   PUBLIC WEBSITE DATA
+   ========================================== */
 
 if ($action === 'read' && $method === 'GET') {
 
@@ -204,6 +223,7 @@ if ($action === 'read' && $method === 'GET') {
             $_GET['revision']
         )
     ) {
+
         reply([
             'revision' => $result['revision']
         ]);
@@ -221,29 +241,33 @@ if (
     fail('Please access the website using HTTPS.', 403);
 }
 
-/* SESSION CONFIGURATION */
+/* ==========================================
+   SECURE SESSION CONFIGURATION
+   ========================================== */
 
-ini_set('session.use_strict_mode', '1');
-ini_set('session.use_only_cookies', '1');
-ini_set('session.use_trans_sid', '0');
+if (headers_sent($outputFile, $outputLine)) {
 
-session_name('RYANPORTFOLIO');
+    error_log(
+        'Headers already sent in ' .
+        $outputFile . ':' . $outputLine
+    );
 
-session_set_cookie_params([
-    'lifetime' => 0,
-    'path' => '/',
-    'secure' => true,
-    'httponly' => true,
-    'samesite' => 'Strict'
-]);
+    fail(
+        'Unexpected server output prevented session initialization.',
+        500
+    );
+}
 
-/* PRIVATE SESSION STORAGE */
+/* CREATE PRIVATE SESSION STORAGE */
 
 $sessionFolder = $private . '/sessions';
 
 if (!is_dir($sessionFolder)) {
 
-    if (!mkdir($sessionFolder, 0700) && !is_dir($sessionFolder)) {
+    if (
+        !mkdir($sessionFolder, 0700, true) &&
+        !is_dir($sessionFolder)
+    ) {
         fail('Unable to create session storage.', 500);
     }
 }
@@ -252,10 +276,86 @@ if (!is_writable($sessionFolder)) {
     fail('Session storage is not writable.', 500);
 }
 
-session_save_path($sessionFolder);
+/* EXPLICITLY USE FILE-BASED SESSIONS */
 
-if (!session_start()) {
-    fail('Unable to start administrator session.', 500);
+if (session_status() !== PHP_SESSION_ACTIVE) {
+
+    ini_set('session.save_handler', 'files');
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    ini_set('session.use_trans_sid', '0');
+    ini_set('session.gc_maxlifetime', '28800');
+
+    session_save_path($sessionFolder);
+
+    if (
+        ini_get('session.save_handler') !== 'files' ||
+        session_save_path() !== $sessionFolder
+    ) {
+
+        error_log(
+            'Unable to configure private file-based sessions.'
+        );
+
+        fail(
+            'HostGator prevented custom session configuration.',
+            500
+        );
+    }
+
+    session_name('RYANPORTFOLIO');
+
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'secure' => true,
+        'httponly' => true,
+        'samesite' => 'Strict'
+    ]);
+
+    session_cache_limiter('nocache');
+
+    $sessionErrors = [];
+
+    set_error_handler(function ($severity, $message) use (&$sessionErrors) {
+
+        $sessionErrors[] = $message;
+
+        error_log('Session startup: ' . $message);
+
+        return true;
+    });
+
+    try {
+
+        $sessionStarted = session_start();
+
+    } finally {
+
+        restore_error_handler();
+    }
+
+    if (!$sessionStarted) {
+
+        error_log(
+            'Session initialization failed. ' .
+            implode(' | ', $sessionErrors)
+        );
+
+        fail(
+            'Unable to start administrator session. Check php-errors.log.',
+            500
+        );
+    }
+
+} elseif (session_name() !== 'RYANPORTFOLIO') {
+
+    error_log('An unexpected PHP session is already active.');
+
+    fail(
+        'Conflicting PHP session configuration.',
+        500
+    );
 }
 
 /* CHECK AUTHENTICATION */
@@ -269,12 +369,16 @@ $authenticated =
 
 if ($action === 'session' && $method === 'GET') {
 
-    reply([
+    $response = [
         'authenticated' => $authenticated,
         'csrf' => $authenticated
             ? $_SESSION['csrf']
             : ''
-    ]);
+    ];
+
+    session_write_close();
+
+    reply($response);
 }
 
 /* REQUIRE JSON POST REQUESTS */
@@ -330,7 +434,7 @@ if (!is_array($body)) {
 
 if ($action === 'login') {
 
-    /* Login rate limiting */
+    /* LOGIN RATE LIMITING */
 
     $lock = fopen(
         $private . '/login-rate.json',
@@ -342,7 +446,9 @@ if ($action === 'login') {
     }
 
     if (!flock($lock, LOCK_EX)) {
+
         fclose($lock);
+
         fail('Login temporarily unavailable.', 503);
     }
 
@@ -355,6 +461,7 @@ if ($action === 'login') {
         !is_array($state) ||
         !isset($state['count'], $state['until'])
     ) {
+
         $state = [
             'count' => 0,
             'until' => 0
@@ -380,7 +487,7 @@ if ($action === 'login') {
         );
     }
 
-    /* Verify username and password */
+    /* VERIFY USERNAME AND PASSWORD */
 
     $valid =
         is_string($body['username'] ?? null) &&
@@ -407,9 +514,20 @@ if ($action === 'login') {
     }
 
     rewind($lock);
-    ftruncate($lock, 0);
-    fwrite($lock, json_encode($state));
-    fflush($lock);
+
+    $rateData = json_encode($state);
+
+    if (
+        !ftruncate($lock, 0) ||
+        fwrite($lock, $rateData) !== strlen($rateData) ||
+        !fflush($lock)
+    ) {
+
+        flock($lock, LOCK_UN);
+        fclose($lock);
+
+        fail('Unable to update login security storage.', 503);
+    }
 
     flock($lock, LOCK_UN);
     fclose($lock);
@@ -420,10 +538,16 @@ if ($action === 'login') {
 
     $portfolio = currentPortfolio($path);
 
-    /* Create authenticated session */
+    /* CREATE AUTHENTICATED SESSION */
 
     if (!session_regenerate_id(true)) {
-        fail('Unable to initialize secure session.', 500);
+
+        error_log('Unable to regenerate administrator session ID.');
+
+        fail(
+            'Unable to initialize secure session.',
+            500
+        );
     }
 
     $_SESSION = [
@@ -432,9 +556,19 @@ if ($action === 'login') {
         'expires' => time() + 28800
     ];
 
+    $csrfToken = $_SESSION['csrf'];
+
+    if (!session_write_close()) {
+
+        fail(
+            'Unable to save administrator session.',
+            500
+        );
+    }
+
     reply(array_merge(
         $portfolio,
-        ['csrf' => $_SESSION['csrf']]
+        ['csrf' => $csrfToken]
     ));
 }
 
@@ -487,6 +621,8 @@ if ($action !== 'publish') {
     fail('Unknown API action.', 404);
 }
 
+session_write_close();
+
 $data = $body['data'] ?? null;
 
 if (!is_array($data)) {
@@ -504,6 +640,7 @@ foreach ([
 ] as $key) {
 
     if (!is_string($data[$key] ?? null)) {
+
         fail('Invalid portfolio field: ' . $key);
     }
 }
@@ -521,6 +658,7 @@ foreach ([
         !is_array($data[$key]) ||
         array_values($data[$key]) !== $data[$key]
     ) {
+
         fail('Invalid portfolio list: ' . $key);
     }
 }
@@ -568,6 +706,7 @@ foreach (['shows', 'pages'] as $kind) {
         foreach ($fields as $key) {
 
             if (!is_string($item[$key] ?? null)) {
+
                 fail('Invalid entry field: ' . $key);
             }
         }
@@ -582,6 +721,7 @@ foreach (['shows', 'pages'] as $kind) {
             );
 
         if (!is_array($images)) {
+
             fail('Invalid image list.');
         }
 
@@ -600,11 +740,23 @@ foreach (['shows', 'pages'] as $kind) {
                     'data:image/png;base64',
                     'data:image/webp;base64',
                     'data:image/gif;base64'
-                ], true) ||
-                base64_decode($parts[1], true) === false
+                ], true)
             ) {
+
                 fail('Invalid image format.');
             }
+
+            $decodedImage = base64_decode(
+                $parts[1],
+                true
+            );
+
+            if ($decodedImage === false) {
+
+                fail('Invalid photograph data.');
+            }
+
+            unset($decodedImage);
         }
     }
 }
@@ -619,10 +771,12 @@ $encoded = json_encode(
 );
 
 if ($encoded === false) {
+
     fail('Unable to encode portfolio.', 500);
 }
 
 if (strlen($encoded) > $limit) {
+
     fail('Portfolio exceeds the 20 MB limit.', 413);
 }
 
@@ -638,7 +792,9 @@ if (!$lock) {
 }
 
 if (!flock($lock, LOCK_EX)) {
+
     fclose($lock);
+
     fail('Storage temporarily unavailable.', 503);
 }
 
@@ -693,6 +849,16 @@ if (!$temp) {
     fclose($lock);
 
     fail('Unable to create storage file.', 500);
+}
+
+if (dirname($temp) !== $private) {
+
+    @unlink($temp);
+
+    flock($lock, LOCK_UN);
+    fclose($lock);
+
+    fail('Temporary file was created outside private storage.', 500);
 }
 
 chmod($temp, 0600);

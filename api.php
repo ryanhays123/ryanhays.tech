@@ -1,6 +1,12 @@
 <?php
 
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+error_reporting(E_ALL);
+
 $private = dirname(__DIR__, 2) . '/ryan-private';
+
+ini_set('error_log', $private . '/php-errors.log');
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');

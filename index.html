@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ryan Hays | Technical Theatre Portfolio</title>
-<meta name="description" content="Professional technical theatre portfolio of Ryan Hays: production credits, skills and contact.">
+<title>Technical Theatre Portfolio</title>
+<meta name="description" content="Professional technical theatre portfolio: production credits, skills and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
@@ -20,11 +20,12 @@ a{color:var(--accent)}
 .hidden{display:none!important}
 
 .site-nav{background:var(--ink);position:sticky;top:0;z-index:5}
-.site-nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px;flex-wrap:wrap}
+.site-nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px;flex-wrap:wrap;gap:8px}
 .site-nav .mark{font-family:var(--head);font-weight:700;color:#fff;text-decoration:none;letter-spacing:.02em}
-.site-nav ul{list-style:none;display:flex;gap:24px}
+.site-nav ul{list-style:none;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
 .site-nav a{font-family:var(--head);font-size:15px;color:#d5dde3;text-decoration:none}
 .site-nav li a:hover{color:#fff;border-bottom:2px solid var(--tape)}
+.site-nav a.adminlink{border:1.5px solid #6d7c89;padding:3px 10px;font-size:13px}
 
 .hero{background-color:var(--ink);color:#fff;padding:110px 0 90px;overflow:hidden;
 background-image:radial-gradient(circle 280px at var(--mx,70%) var(--my,30%),rgba(255,244,214,.20),transparent 70%)}
@@ -34,7 +35,8 @@ background-image:radial-gradient(circle 280px at var(--mx,70%) var(--my,30%),rgb
 
 section{padding:80px 0;border-bottom:1px solid var(--rule)}
 h2{font-family:var(--head);font-weight:700;font-size:34px;letter-spacing:-.01em;margin-bottom:28px}
-.about p{max-width:660px;margin-bottom:18px}
+.prose p{max-width:680px;margin-bottom:18px}
+.back{display:inline-block;margin-bottom:24px;font-family:var(--head);font-size:15px}
 
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .filters button{font:600 14px var(--head);padding:8px 14px;background:transparent;color:var(--ink);border:1.5px solid var(--ink);cursor:pointer}
@@ -64,26 +66,33 @@ h2{font-family:var(--head);font-weight:700;font-size:34px;letter-spacing:-.01em;
 footer{background:var(--ink);color:#c9d3da;padding:56px 0;font-size:16px}
 footer h2{color:#fff}
 footer a{color:#fff}
-footer .adm{display:block;margin-top:24px;font-size:13px;color:#7d8a95}
 
 /* admin */
 #admin{min-height:100vh}
 .admin-box{max-width:420px;margin:90px auto;background:var(--paper);border:1px solid var(--rule);padding:32px}
-.admin-box h1,.panel h1{font-family:var(--head);font-size:28px;margin-bottom:20px}
+.admin-box h1,.panel h1{font-family:var(--head);font-size:28px;margin-bottom:12px}
+.panel h3{font-family:var(--head);font-size:22px;margin-bottom:6px}
 label{display:block;font:600 14px var(--head);margin:16px 0 6px}
 input,textarea{width:100%;padding:10px 12px;font:17px var(--body);border:1.5px solid var(--muted);background:#fff;color:var(--ink)}
 textarea{min-height:110px;resize:vertical}
-.btn{font:600 15px var(--head);padding:11px 20px;border:none;background:var(--ink);color:#fff;cursor:pointer;margin-top:20px;margin-right:8px}
+.btn{font:600 15px var(--head);padding:11px 20px;border:none;background:var(--ink);color:#fff;cursor:pointer;margin-top:20px;margin-right:8px;text-decoration:none;display:inline-block}
 .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .btn.danger{background:#8c2f2f}
 .msg{margin-top:14px;font-size:15px}
 .msg.err{color:#8c2f2f}
-.panel{max-width:1040px;margin:0 auto;padding:40px 24px 80px}
+.panel{max-width:1040px;margin:0 auto;padding:32px 24px 80px}
+.bar{position:sticky;top:0;background:var(--vellum);padding:8px 0 14px;z-index:4;border-bottom:1px solid var(--rule)}
+.bar .btn{margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 28px}
+.tabs button{font:600 15px var(--head);padding:10px 18px;background:var(--paper);border:1.5px solid var(--ink);cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.note{background:#fff8dc;border-left:6px solid var(--tape);padding:14px 18px;margin:20px 0;font-size:16px}
+.note{background:#fff8dc;border-left:6px solid var(--tape);padding:14px 18px;margin:16px 0;font-size:16px}
 .admin-list .item{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--rule);padding:12px 14px;margin-bottom:8px}
 .admin-list .item .btn{margin:0 0 0 6px;padding:6px 10px;font-size:13px}
+.group{background:var(--paper);border:1px solid var(--rule);padding:14px 16px;margin-bottom:14px}
+.group .btn{margin-top:10px;padding:6px 12px;font-size:13px}
 .thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .thumbs figure{position:relative;width:110px}
 .thumbs img{display:block;width:110px;height:84px;object-fit:cover;border:1px solid var(--rule)}
@@ -101,52 +110,51 @@ textarea{min-height:110px;resize:vertical}
 <!-- ================= PUBLIC SITE ================= -->
 <div id="site">
 <nav class="site-nav"><div class="wrap">
-  <a class="mark" href="#top">Ryan Hays</a>
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#productions">Productions</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <a class="mark" id="brand" href="#top"></a>
+  <ul id="navlinks"></ul>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <span class="tape"></span>
-  <h1>Ryan Hays</h1>
-  <p>Technical theatre: lighting, sound, scenic construction and production support.</p>
+  <h1 id="heroName"></h1>
+  <p id="heroTag"></p>
 </div></header>
 
 <main>
-<section class="about" id="about"><div class="wrap">
-  <h2>About</h2>
-  <p>Write two or three short paragraphs here: where you train or work, what areas of technical theatre you focus on, and the kind of productions you want to work on next.</p>
-  <p>Edit this text directly in this file.</p>
-</div></section>
+<div id="home">
+  <section id="about"><div class="wrap">
+    <h2>About</h2>
+    <div class="prose" id="aboutBody"></div>
+  </div></section>
 
-<section id="productions"><div class="wrap">
-  <h2>Productions</h2>
-  <div class="filters" id="filters" role="group" aria-label="Filter productions by area"></div>
-  <div id="shows" aria-live="polite"></div>
-</div></section>
+  <section id="productions"><div class="wrap">
+    <h2>Productions</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter productions by area"></div>
+    <div id="shows" aria-live="polite"></div>
+  </div></section>
 
-<section id="skills"><div class="wrap">
-  <h2>Skills</h2>
-  <div class="skills">
-    <div><h3>Lighting</h3><ul><li>Light plots and paperwork</li><li>ETC console programming</li><li>Hang, focus and troubleshooting</li></ul></div>
-    <div><h3>Sound</h3><ul><li>System setup and tuning</li><li>Mixing and wireless mics</li><li>QLab playback</li></ul></div>
-    <div><h3>Scenic and Rigging</h3><ul><li>Carpentry and welding</li><li>Fly system operation</li><li>Reading technical drawings</li></ul></div>
-    <div><h3>Software</h3><ul><li>Vectorworks</li><li>Lightwright</li><li>QLab</li></ul></div>
-  </div>
+  <section id="skills"><div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills" id="skillsBody"></div>
+  </div></section>
+</div>
+
+<section id="pageview" class="hidden"><div class="wrap">
+  <a class="back" href="#top">Back to home</a>
+  <h2 id="pvTitle"></h2>
+  <div class="prose" id="pvBody"></div>
+  <div class="gallery" id="pvGallery"></div>
 </div></section>
 </main>
 
 <footer id="contact"><div class="wrap">
   <h2>Contact</h2>
-  <p>Email: <a href="mailto:you@example.com">you@example.com</a></p>
-  <p>Resume available on request.</p>
-  <a class="adm" href="#admin">Admin</a>
+  <p id="contactEmail"></p>
+  <p id="contactNote"></p>
 </div></footer>
 </div>
+
+<div id="lightbox" class="hidden" role="dialog" aria-label="Enlarged photo"><img alt=""></div>
 
 <!-- ================= ADMIN ================= -->
 <div id="admin" class="hidden">
@@ -164,11 +172,28 @@ textarea{min-height:110px;resize:vertical}
   </div>
 
   <div id="panel" class="panel hidden">
-    <h1>Manage productions</h1>
-    <div class="note"><strong>To publish changes:</strong> click <em>Download updated index.html</em>, then replace <code>index.html</code> in your GitHub repository with that file and commit it. Your productions are saved inside the file itself, and the live site updates once GitHub finishes publishing (usually a minute or two).</div>
-    <div class="cols">
+    <div class="bar">
+      <h1>Site admin</h1>
+      <button class="btn" id="exportBtn" type="button">Download updated index.html</button>
+      <button class="btn alt" id="resetBtn" type="button">Discard unsaved changes</button>
+      <a class="btn alt" href="#top">View site</a>
+      <button class="btn alt" id="logoutBtn" type="button">Sign out</button>
+      <p class="msg" id="status" role="status"></p>
+      <p class="msg" id="size"></p>
+    </div>
+    <div class="note"><strong>To publish:</strong> click <em>Download updated index.html</em>, replace <code>index.html</code> in your GitHub repository with that file, and commit. Everything you change here (text, shows, pages, photos) is saved inside that one file. Until you do, changes exist only in this browser.</div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="shows" aria-selected="true">Productions</button>
+      <button type="button" role="tab" data-tab="text" aria-selected="false">Home page text</button>
+      <button type="button" role="tab" data-tab="skills" aria-selected="false">Skills</button>
+      <button type="button" role="tab" data-tab="pages" aria-selected="false">Extra pages</button>
+    </div>
+
+    <!-- Productions -->
+    <div id="tab-shows" class="cols">
       <div>
-        <h2 id="formTitle" style="font-size:24px">Add a production</h2>
+        <h3 id="formTitle">Add a production</h3>
         <form id="showForm">
           <label for="title">Production title</label><input id="title" required>
           <div class="row2">
@@ -192,100 +217,190 @@ textarea{min-height:110px;resize:vertical}
         </form>
       </div>
       <div>
-        <h2 style="font-size:24px">Current productions</h2>
+        <h3>Current productions</h3>
         <div class="admin-list" id="adminList"></div>
-        <button class="btn" id="exportBtn" type="button">Download updated index.html</button>
-        <button class="btn alt" id="resetBtn" type="button">Discard unsaved changes</button>
-        <button class="btn alt" id="logoutBtn" type="button">Sign out</button>
-        <p class="msg" id="size"></p>
-        <p class="msg" id="status" role="status"></p>
+      </div>
+    </div>
+
+    <!-- Home page text -->
+    <div id="tab-text" class="hidden" style="max-width:700px">
+      <h3>Home page text</h3>
+      <p class="msg">Changes appear on the site as you type.</p>
+      <label for="t_name">Your name (top of the site and the nav bar)</label><input id="t_name">
+      <label for="t_tagline">Tagline under your name</label><input id="t_tagline">
+      <label for="t_about">About (leave a blank line between paragraphs)</label><textarea id="t_about" style="min-height:220px"></textarea>
+      <label for="t_email">Contact email</label><input id="t_email" type="email">
+      <label for="t_note">Contact note</label><input id="t_note">
+    </div>
+
+    <!-- Skills -->
+    <div id="tab-skills" class="hidden" style="max-width:700px">
+      <h3>Skills</h3>
+      <p class="msg">Each group shows as a column on the site. Put one skill per line.</p>
+      <div id="skillGroups"></div>
+      <button class="btn alt" id="addGroup" type="button">Add a skills group</button>
+    </div>
+
+    <!-- Extra pages -->
+    <div id="tab-pages" class="hidden cols">
+      <div>
+        <h3 id="pgFormTitle">Add a page</h3>
+        <p class="msg">Extra pages get their own link in the top menu. Use them for things like Design Philosophy, Resume or Shop Photos.</p>
+        <form id="pageForm">
+          <label for="pg_title">Page title</label><input id="pg_title" required>
+          <label for="pg_body">Page text (leave a blank line between paragraphs)</label><textarea id="pg_body" style="min-height:200px"></textarea>
+          <label for="pg_photo">Photos (optional)</label>
+          <input id="pg_photo" type="file" accept="image/*" multiple>
+          <div id="pg_prev"></div>
+          <button class="btn" type="submit" id="pgSave">Add page</button>
+          <button class="btn alt hidden" type="button" id="pgCancel">Cancel edit</button>
+        </form>
+      </div>
+      <div>
+        <h3>Current pages</h3>
+        <div class="admin-list" id="pageList"></div>
       </div>
     </div>
   </div>
 </div>
 
-<div id="lightbox" class="hidden" role="dialog" aria-label="Enlarged photo"><img alt=""></div>
-
-<!-- Your productions live here. The admin page rewrites this block when you export. -->
-<script id="shows-data" type="application/json">
-[
-  {
-    "id": "example-1",
-    "title": "Example Production (delete me)",
-    "venue": "Your Theatre Name",
-    "year": "2025",
-    "role": "Lighting Designer",
-    "category": "Lighting",
-    "description": "Replace this with a short summary of the production and your part in it.",
-    "responsibilities": "Drafted light plot in Vectorworks\nProgrammed 120 cues on an ETC Ion\nLed a 6-person hang and focus crew"
-  },
-  {
-    "id": "example-2",
-    "title": "Second Example Show (delete me)",
-    "venue": "Another Venue",
-    "year": "2024",
-    "role": "Master Carpenter",
-    "category": "Scenic / Carpentry",
-    "description": "Built and installed a two-level unit set with a rolling platform.",
-    "responsibilities": "Built from designer drawings\nManaged shop budget and materials\nTrained volunteers on tool safety"
-  }
-]
+<!-- All site content lives here. The admin page rewrites this block when you export. -->
+<script id="site-data" type="application/json">
+{
+  "name": "Ryan Hays",
+  "tagline": "Technical theatre: lighting, sound, scenic construction and production support.",
+  "about": "Write two or three short paragraphs here: where you train or work, what areas of technical theatre you focus on, and the kind of productions you want to work on next.\n\nUse the admin page to edit this text.",
+  "email": "you@example.com",
+  "contactNote": "Resume available on request.",
+  "skills": [
+    {"title": "Lighting", "items": "Light plots and paperwork\nETC console programming\nHang, focus and troubleshooting"},
+    {"title": "Sound", "items": "System setup and tuning\nMixing and wireless mics\nQLab playback"},
+    {"title": "Scenic and Rigging", "items": "Carpentry and welding\nFly system operation\nReading technical drawings"},
+    {"title": "Software", "items": "Vectorworks\nLightwright\nQLab"}
+  ],
+  "pages": [],
+  "shows": [
+    {
+      "id": "example-1",
+      "title": "Example Production (delete me)",
+      "venue": "Your Theatre Name",
+      "year": "2025",
+      "role": "Lighting Designer",
+      "category": "Lighting",
+      "description": "Replace this with a short summary of the production and your part in it.",
+      "responsibilities": "Drafted light plot in Vectorworks\nProgrammed 120 cues on an ETC Ion\nLed a 6-person hang and focus crew"
+    },
+    {
+      "id": "example-2",
+      "title": "Second Example Show (delete me)",
+      "venue": "Another Venue",
+      "year": "2024",
+      "role": "Master Carpenter",
+      "category": "Scenic / Carpentry",
+      "description": "Built and installed a two-level unit set with a rolling platform.",
+      "responsibilities": "Built from designer drawings\nManaged shop budget and materials\nTrained volunteers on tool safety"
+    }
+  ]
+}
 </script>
 
 <script>
 (function () {
   'use strict';
   var ADMIN_HASH = 'd28c6dad466fe8ca64ff902ac9d2e8cc4fcbb50d8c708a2745b3045f65fa4db2';
-  var DRAFT = 'rh_portfolio_draft', SESSION = 'rh_admin_ok';
+  var DRAFT = 'rh_portfolio_draft2', SESSION = 'rh_admin_ok';
   var $ = function (id) { return document.getElementById(id); };
-  var published = JSON.parse($('shows-data').textContent);
-  var shows = [], editing = null, photos = [], active = 'All';
+  var published = JSON.parse($('site-data').textContent);
+  var data = null;          // admin working copy
+  var live = published;     // what the public view renders
+  var active = 'All', editing = null, editingPage = null;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function paras(text) {
+    return String(text || '').split(/\n\s*\n/).filter(function (p) { return p.trim(); })
+      .map(function (p) { return '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>'; }).join('');
+  }
+  function gallery(imgs, title) {
+    return imgs.map(function (src, k) {
+      return '<img src="' + esc(src) + '" alt="' + esc(title) + ' photo ' + (k + 1) + '" loading="lazy">';
+    }).join('');
+  }
+  function isAdminSession() { return sessionStorage.getItem(SESSION) === '1'; }
 
   /* ---------- public rendering ---------- */
-  function sorted(list) {
-    return list.slice().sort(function (a, b) { return String(b.year).localeCompare(String(a.year)); });
+  function renderSite(d) {
+    live = d;
+    document.title = d.name + ' | Technical Theatre Portfolio';
+    $('brand').textContent = d.name;
+    $('heroName').textContent = d.name;
+    $('heroTag').textContent = d.tagline;
+    $('aboutBody').innerHTML = paras(d.about);
+    $('skillsBody').innerHTML = d.skills.map(function (g) {
+      return '<div><h3>' + esc(g.title) + '</h3><ul>' + String(g.items || '').split('\n').filter(Boolean)
+        .map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>';
+    }).join('');
+    $('contactEmail').innerHTML = d.email ? 'Email: <a href="mailto:' + esc(d.email) + '">' + esc(d.email) + '</a>' : '';
+    $('contactNote').textContent = d.contactNote || '';
+    $('navlinks').innerHTML = '<li><a href="#about">About</a></li><li><a href="#productions">Productions</a></li>' +
+      d.pages.map(function (p) { return '<li><a href="#p-' + esc(p.id) + '">' + esc(p.title) + '</a></li>'; }).join('') +
+      '<li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>' +
+      '<li><a class="adminlink" href="#admin">Admin</a></li>';
+    buildFilters(); renderShows(); renderPageView();
+  }
+  function cats() {
+    var c = ['All'];
+    live.shows.forEach(function (s) { if (s.category && c.indexOf(s.category) < 0) c.push(s.category); });
+    return c;
   }
   function buildFilters() {
-    var cats = ['All'];
-    published.forEach(function (s) { if (s.category && cats.indexOf(s.category) < 0) cats.push(s.category); });
-    $('filters').innerHTML = cats.map(function (c) {
-      return '<button type="button" aria-pressed="' + (c === active) + '">' + esc(c) + '</button>';
+    var c = cats(); if (c.indexOf(active) < 0) active = 'All';
+    $('filters').innerHTML = c.map(function (x) {
+      return '<button type="button" aria-pressed="' + (x === active) + '">' + esc(x) + '</button>';
     }).join('');
   }
   function renderShows() {
-    var list = sorted(published).filter(function (s) { return active === 'All' || s.category === active; });
+    var list = live.shows.slice().sort(function (a, b) { return String(b.year).localeCompare(String(a.year)); })
+      .filter(function (s) { return active === 'All' || s.category === active; });
     if (!list.length) { $('shows').innerHTML = '<p class="empty">No productions listed yet.</p>'; return; }
     $('shows').innerHTML = list.map(function (s) {
       var items = String(s.responsibilities || '').split('\n').filter(Boolean)
         .map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('');
       var imgs = s.images || (s.image ? [s.image] : []);
-      var img = imgs.length ? '<div class="gallery">' + imgs.map(function (src, k) {
-        return '<img src="' + esc(src) + '" alt="' + esc(s.title) + ' photo ' + (k + 1) + '" loading="lazy">';
-      }).join('') + '</div>' : '';
       return '<details class="show"><summary><span class="yr">' + esc(s.year) + '</span>' +
         '<span class="ttl">' + esc(s.title) + '<small>' + esc(s.venue) + '</small></span>' +
         '<span class="role">' + esc(s.role) + '</span></summary>' +
-        '<div class="detail"><p>' + esc(s.description) + '</p>' + (items ? '<ul>' + items + '</ul>' : '') + img + '</div></details>';
+        '<div class="detail"><p>' + esc(s.description) + '</p>' + (items ? '<ul>' + items + '</ul>' : '') +
+        (imgs.length ? '<div class="gallery">' + gallery(imgs, s.title) + '</div>' : '') + '</div></details>';
     }).join('');
+  }
+  function currentPage() {
+    var h = location.hash;
+    if (h.indexOf('#p-') !== 0) return null;
+    return live.pages.filter(function (p) { return '#p-' + p.id === h; })[0] || null;
+  }
+  function renderPageView() {
+    var p = currentPage(); if (!p) return;
+    $('pvTitle').textContent = p.title;
+    $('pvBody').innerHTML = paras(p.body);
+    $('pvGallery').innerHTML = gallery(p.images || [], p.title);
   }
   $('filters').addEventListener('click', function (e) {
     if (e.target.tagName !== 'BUTTON') return;
     active = e.target.textContent; buildFilters(); renderShows();
   });
-  buildFilters(); renderShows();
 
   var lb = $('lightbox');
-  $('shows').addEventListener('click', function (e) {
+  function zoom(e) {
     if (e.target.tagName === 'IMG' && e.target.parentNode.className === 'gallery') {
-      lb.querySelector('img').src = e.target.src; lb.querySelector('img').alt = e.target.alt; lb.classList.remove('hidden');
+      lb.querySelector('img').src = e.target.src; lb.classList.remove('hidden');
     }
-  });
+  }
+  $('shows').addEventListener('click', zoom);
+  $('pvGallery').addEventListener('click', zoom);
   lb.addEventListener('click', function () { lb.classList.add('hidden'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.add('hidden'); });
 
@@ -300,20 +415,28 @@ textarea{min-height:110px;resize:vertical}
 
   /* ---------- routing ---------- */
   function route() {
-    var isAdmin = location.hash === '#admin';
-    $('site').classList.toggle('hidden', isAdmin);
-    $('admin').classList.toggle('hidden', !isAdmin);
-    if (isAdmin) {
-      var ok = sessionStorage.getItem(SESSION) === '1';
+    var h = location.hash, adm = h === '#admin';
+    $('site').classList.toggle('hidden', adm);
+    $('admin').classList.toggle('hidden', !adm);
+    if (adm) {
+      var ok = isAdminSession();
       $('login').classList.toggle('hidden', ok);
       $('panel').classList.toggle('hidden', !ok);
-      if (ok) loadAdmin();
+      if (ok && !data) loadAdmin();
       window.scrollTo(0, 0);
+      return;
     }
+    var pg = currentPage();
+    $('home').classList.toggle('hidden', !!pg);
+    $('pageview').classList.toggle('hidden', !pg);
+    document.querySelector('.hero').classList.toggle('hidden', !!pg);
+    if (pg) { renderPageView(); window.scrollTo(0, 0); return; }
+    var el = h.length > 1 ? document.getElementById(h.slice(1)) : null;
+    if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
 
-  /* ---------- admin ---------- */
+  /* ---------- admin: login ---------- */
   function sha256(text) {
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
       return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
@@ -330,65 +453,34 @@ textarea{min-height:110px;resize:vertical}
     });
   });
 
+  /* ---------- admin: data ---------- */
+  function normalize(d) {
+    d.skills = d.skills || []; d.pages = d.pages || []; d.shows = d.shows || [];
+    return d;
+  }
   function loadAdmin() {
     var d = null;
     try { d = JSON.parse(localStorage.getItem(DRAFT)); } catch (e) {}
-    if (d) { shows = d; say('Loaded your unsaved draft. Download the updated index.html to publish it.'); }
-    else shows = JSON.parse(JSON.stringify(published));
-    renderList();
+    if (d) say('Loaded your unsaved draft. Download the updated index.html to publish it.');
+    data = normalize(d || JSON.parse(JSON.stringify(published)));
+    fillText(); renderSkillGroups(); renderList(); renderPageList(); renderSite(data);
   }
   function persist() {
-    try { localStorage.setItem(DRAFT, JSON.stringify(shows)); }
+    try { localStorage.setItem(DRAFT, JSON.stringify(data)); }
     catch (e) { say('Too many photos to keep a draft in this browser. Download the updated index.html now so nothing is lost.'); }
-  }
-  function updateSize() {
-    var mb = new Blob([JSON.stringify(shows)]).size / 1048576;
-    $('size').textContent = 'Productions and photos: ' + mb.toFixed(1) + ' MB' + (mb > 6 ? '. This is getting large and the site will load slowly. Use fewer or smaller photos.' : '.');
-  }
-
-  function renderList() {
-    $('adminList').innerHTML = shows.length ? shows.map(function (s, i) {
-      return '<div class="item"><span><strong>' + esc(s.title) + '</strong><br>' + esc(s.year) + ', ' + esc(s.role) + '</span>' +
-        '<span><button class="btn alt" data-edit="' + i + '" type="button">Edit</button>' +
-        '<button class="btn danger" data-del="' + i + '" type="button">Delete</button></span></div>';
-    }).join('') : '<p class="empty">No productions yet.</p>';
-    updateSize();
+    var mb = new Blob([JSON.stringify(data)]).size / 1048576;
+    $('size').textContent = 'Site content: ' + mb.toFixed(1) + ' MB' + (mb > 6 ? '. This is getting large and the site will load slowly. Use fewer or smaller photos.' : '.');
+    renderSite(data);
   }
 
-  var FIELDS = ['title', 'venue', 'year', 'role', 'category', 'description', 'responsibilities'];
-  function renderPhotos() {
-    $('photoPrev').innerHTML = photos.length ? '<div class="thumbs">' + photos.map(function (p, i) {
-      return '<figure><img src="' + p + '" alt="Photo ' + (i + 1) + ' preview"><button type="button" data-rm="' + i + '">Remove</button></figure>';
-    }).join('') + '</div>' : '';
-  }
-  $('photoPrev').addEventListener('click', function (e) {
-    var i = e.target.getAttribute('data-rm');
-    if (i !== null) { photos.splice(+i, 1); renderPhotos(); }
-  });
-  function resetForm() {
-    $('showForm').reset(); editing = null; photos = []; renderPhotos();
-    $('formTitle').textContent = 'Add a production';
-    $('saveBtn').textContent = 'Add production';
-    $('cancelBtn').classList.add('hidden');
-  }
-  $('cancelBtn').addEventListener('click', resetForm);
-
-  $('adminList').addEventListener('click', function (e) {
-    var ed = e.target.getAttribute('data-edit'), del = e.target.getAttribute('data-del');
-    if (ed !== null) {
-      var s = shows[+ed]; editing = +ed;
-      FIELDS.forEach(function (f) { $(f).value = s[f] || ''; });
-      photos = (s.images || (s.image ? [s.image] : [])).slice(); renderPhotos();
-      $('formTitle').textContent = 'Edit production';
-      $('saveBtn').textContent = 'Save changes';
-      $('cancelBtn').classList.remove('hidden');
-      $('title').focus();
-    }
-    if (del !== null && confirm('Delete "' + shows[+del].title + '"?')) {
-      shows.splice(+del, 1); persist(); renderList(); say('Production deleted. Download the updated index.html to publish.');
-    }
+  /* tabs */
+  $('panel').querySelector('.tabs').addEventListener('click', function (e) {
+    var t = e.target.getAttribute('data-tab'); if (!t) return;
+    ['shows', 'text', 'skills', 'pages'].forEach(function (n) { $('tab-' + n).classList.toggle('hidden', n !== t); });
+    Array.from(this.children).forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === t); });
   });
 
+  /* photos */
   function resize(file) {
     return new Promise(function (resolve) {
       var rd = new FileReader();
@@ -407,32 +499,143 @@ textarea{min-height:110px;resize:vertical}
       rd.readAsDataURL(file);
     });
   }
-  $('photo').addEventListener('change', function () {
-    var files = Array.from(this.files), input = this;
-    if (!files.length) return;
-    say('Processing ' + files.length + ' photo(s)...');
-    Promise.all(files.map(resize)).then(function (res) {
-      res.forEach(function (r) { if (r) photos.push(r); });
-      renderPhotos(); input.value = '';
-      say(res.indexOf(null) >= 0 ? 'Some files were not valid images and were skipped.' : 'Photos added. Save the production to keep them.');
+  function photoField(inputId, prevId) {
+    var arr = [], inp = $(inputId), prev = $(prevId);
+    function draw() {
+      prev.innerHTML = arr.length ? '<div class="thumbs">' + arr.map(function (p, i) {
+        return '<figure><img src="' + p + '" alt="Photo ' + (i + 1) + ' preview"><button type="button" data-rm="' + i + '">Remove</button></figure>';
+      }).join('') + '</div>' : '';
+    }
+    prev.addEventListener('click', function (e) {
+      var i = e.target.getAttribute('data-rm'); if (i !== null) { arr.splice(+i, 1); draw(); }
     });
-  });
+    inp.addEventListener('change', function () {
+      var files = Array.from(inp.files); if (!files.length) return;
+      say('Processing ' + files.length + ' photo(s)...');
+      Promise.all(files.map(resize)).then(function (res) {
+        res.forEach(function (r) { if (r) arr.push(r); });
+        draw(); inp.value = '';
+        say(res.indexOf(null) >= 0 ? 'Some files were not valid images and were skipped.' : 'Photos added. Save to keep them.');
+      });
+    });
+    return { get: function () { return arr.slice(); }, set: function (v) { arr = v.slice(); draw(); } };
+  }
+  var showPhotos = photoField('photo', 'photoPrev');
+  var pagePhotos = photoField('pg_photo', 'pg_prev');
 
+  /* productions */
+  var FIELDS = ['title', 'venue', 'year', 'role', 'category', 'description', 'responsibilities'];
+  function renderList() {
+    $('adminList').innerHTML = data.shows.length ? data.shows.map(function (s, i) {
+      return '<div class="item"><span><strong>' + esc(s.title) + '</strong><br>' + esc(s.year) + ', ' + esc(s.role) + '</span>' +
+        '<span><button class="btn alt" data-edit="' + i + '" type="button">Edit</button>' +
+        '<button class="btn danger" data-del="' + i + '" type="button">Delete</button></span></div>';
+    }).join('') : '<p class="empty">No productions yet.</p>';
+  }
+  function resetForm() {
+    $('showForm').reset(); editing = null; showPhotos.set([]);
+    $('formTitle').textContent = 'Add a production';
+    $('saveBtn').textContent = 'Add production';
+    $('cancelBtn').classList.add('hidden');
+  }
+  $('cancelBtn').addEventListener('click', resetForm);
+  $('adminList').addEventListener('click', function (e) {
+    var ed = e.target.getAttribute('data-edit'), del = e.target.getAttribute('data-del');
+    if (ed !== null) {
+      var s = data.shows[+ed]; editing = +ed;
+      FIELDS.forEach(function (f) { $(f).value = s[f] || ''; });
+      showPhotos.set(s.images || (s.image ? [s.image] : []));
+      $('formTitle').textContent = 'Edit production';
+      $('saveBtn').textContent = 'Save changes';
+      $('cancelBtn').classList.remove('hidden');
+      $('title').focus();
+    }
+    if (del !== null && confirm('Delete "' + data.shows[+del].title + '"?')) {
+      data.shows.splice(+del, 1); persist(); renderList(); say('Production deleted. Download the updated index.html to publish.');
+    }
+  });
   $('showForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var item = { id: editing !== null ? shows[editing].id : 'show-' + Date.now() };
+    var item = { id: editing !== null ? data.shows[editing].id : 'show-' + Date.now() };
     FIELDS.forEach(function (f) { item[f] = $(f).value.trim(); });
-    if (photos.length) item.images = photos;
-    if (editing !== null) shows[editing] = item; else shows.unshift(item);
+    var ph = showPhotos.get(); if (ph.length) item.images = ph;
+    if (editing !== null) data.shows[editing] = item; else data.shows.unshift(item);
     persist(); renderList(); resetForm();
     say('Saved in this browser. Download the updated index.html to publish it.');
   });
 
+  /* home page text */
+  var TEXT = { t_name: 'name', t_tagline: 'tagline', t_about: 'about', t_email: 'email', t_note: 'contactNote' };
+  function fillText() { Object.keys(TEXT).forEach(function (id) { $(id).value = data[TEXT[id]] || ''; }); }
+  Object.keys(TEXT).forEach(function (id) {
+    $(id).addEventListener('input', function () { data[TEXT[id]] = $(id).value; persist(); });
+  });
+
+  /* skills */
+  function renderSkillGroups() {
+    $('skillGroups').innerHTML = data.skills.map(function (g, i) {
+      return '<div class="group"><label>Group title</label><input data-g="' + i + '" data-f="title" value="' + esc(g.title) + '">' +
+        '<label>Skills (one per line)</label><textarea data-g="' + i + '" data-f="items">' + esc(g.items) + '</textarea>' +
+        '<button class="btn danger" type="button" data-rmg="' + i + '">Remove group</button></div>';
+    }).join('') || '<p class="empty">No skills groups yet.</p>';
+  }
+  $('skillGroups').addEventListener('input', function (e) {
+    var g = e.target.getAttribute('data-g'); if (g === null) return;
+    data.skills[+g][e.target.getAttribute('data-f')] = e.target.value; persist();
+  });
+  $('skillGroups').addEventListener('click', function (e) {
+    var i = e.target.getAttribute('data-rmg');
+    if (i !== null && confirm('Remove this skills group?')) { data.skills.splice(+i, 1); persist(); renderSkillGroups(); }
+  });
+  $('addGroup').addEventListener('click', function () {
+    data.skills.push({ title: 'New group', items: '' }); persist(); renderSkillGroups();
+  });
+
+  /* extra pages */
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'page'; }
+  function renderPageList() {
+    $('pageList').innerHTML = data.pages.length ? data.pages.map(function (p, i) {
+      return '<div class="item"><span><strong>' + esc(p.title) + '</strong></span>' +
+        '<span><button class="btn alt" data-pedit="' + i + '" type="button">Edit</button>' +
+        '<button class="btn danger" data-pdel="' + i + '" type="button">Delete</button></span></div>';
+    }).join('') : '<p class="empty">No extra pages yet.</p>';
+  }
+  function resetPageForm() {
+    $('pageForm').reset(); editingPage = null; pagePhotos.set([]);
+    $('pgFormTitle').textContent = 'Add a page'; $('pgSave').textContent = 'Add page'; $('pgCancel').classList.add('hidden');
+  }
+  $('pgCancel').addEventListener('click', resetPageForm);
+  $('pageList').addEventListener('click', function (e) {
+    var ed = e.target.getAttribute('data-pedit'), del = e.target.getAttribute('data-pdel');
+    if (ed !== null) {
+      var p = data.pages[+ed]; editingPage = +ed;
+      $('pg_title').value = p.title; $('pg_body').value = p.body || ''; pagePhotos.set(p.images || []);
+      $('pgFormTitle').textContent = 'Edit page'; $('pgSave').textContent = 'Save changes'; $('pgCancel').classList.remove('hidden');
+      $('pg_title').focus();
+    }
+    if (del !== null && confirm('Delete the page "' + data.pages[+del].title + '"?')) {
+      data.pages.splice(+del, 1); persist(); renderPageList(); say('Page deleted. Download the updated index.html to publish.');
+    }
+  });
+  $('pageForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var title = $('pg_title').value.trim(), id;
+    if (editingPage !== null) id = data.pages[editingPage].id;
+    else {
+      var base = slug(title), n = 1; id = base;
+      while (data.pages.some(function (p) { return p.id === id; })) id = base + '-' + (++n);
+    }
+    var item = { id: id, title: title, body: $('pg_body').value, images: pagePhotos.get() };
+    if (editingPage !== null) data.pages[editingPage] = item; else data.pages.push(item);
+    persist(); renderPageList(); resetPageForm();
+    say('Page saved. It now appears in the top menu. Download the updated index.html to publish it.');
+  });
+
+  /* export, discard, sign out */
   $('exportBtn').addEventListener('click', function () {
-    var src = location.href.split('#')[0];
-    fetch(src, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (html) {
-      var json = JSON.stringify(shows, null, 2).replace(/</g, '\\u003c');
-      var re = /(<script id="shows-data" type="application\/json">)[\s\S]*?(<\/script>)/;
+    fetch(location.href.split('#')[0], { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (html) {
+      var json = JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+      var re = /(<script id="site-data" type="application\/json">)[\s\S]*?(<\/script>)/;
       if (!re.test(html)) throw new Error('data block not found');
       var out = html.replace(re, function (m, a, b) { return a + '\n' + json + '\n' + b; });
       var a = document.createElement('a');
@@ -444,15 +647,20 @@ textarea{min-height:110px;resize:vertical}
       say('Export needs the site opened from its web address (or a local server), not as a file on your computer.');
     });
   });
-
   $('resetBtn').addEventListener('click', function () {
-    if (!confirm('Discard unsaved changes and go back to the published list?')) return;
-    localStorage.removeItem(DRAFT); resetForm(); loadAdmin(); say('Reloaded the published list.');
+    if (!confirm('Discard unsaved changes and go back to the published version?')) return;
+    localStorage.removeItem(DRAFT); data = null; resetForm(); resetPageForm(); loadAdmin(); say('Reloaded the published version.');
   });
   $('logoutBtn').addEventListener('click', function () {
     sessionStorage.removeItem(SESSION); location.hash = '#top'; location.reload();
   });
 
+  /* start */
+  if (isAdminSession()) {
+    try { var dr = JSON.parse(localStorage.getItem(DRAFT)); if (dr) live = normalize(dr); } catch (e) {}
+  }
+  normalize(published);
+  renderSite(live);
   route();
 })();
 </script>

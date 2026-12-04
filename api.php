@@ -1,6 +1,6 @@
 <?php
 
-$private = '/home/YOUR_CPANEL_USERNAME/ryan-private';
+$private = dirname(__DIR__, 2) . '/ryan-private';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
